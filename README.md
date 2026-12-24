@@ -145,7 +145,7 @@ copy .env.example .env
 npm install
 npm run dev
 ```
-API runs at `http://localhost:8000` (health check: `http://localhost:8000/api/health`).
+API runs at `http://localhost:10000` (health check: `http://localhost:10000/api/health`).
 
 ### 2. Run the Frontend
 ```powershell
@@ -168,7 +168,7 @@ npm run build
 
 ### Backend (`backend/.env`)
 ```env
-PORT=8000
+PORT=10000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:5173,http://127.0.0.1:5173
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/gs_cakes_sweets?retryWrites=true&w=majority
@@ -182,7 +182,7 @@ npm run seed
 
 ### Frontend (`frontend/.env`)
 ```env
-VITE_API_URL=http://localhost:8000/api
+VITE_API_URL=http://localhost:10000/api
 ```
 
 ---
