@@ -1,0 +1,308 @@
+[
+  {
+    "id": "cake-chocolate-truffle",
+    "name": "Chocolate Truffle",
+    "category": "Cakes",
+    "subCategory": "Signature Cakes",
+    "price": 650,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 650 },
+      { "label": "1kg", "price": 1200 },
+      { "label": "2kg", "price": 2300 }
+    ],
+    "description": "Rich, velvety dark chocolate sponge layered with silky Belgian-style chocolate ganache. Baked fresh daily in our Vellore kitchen.",
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-black-forest",
+    "name": "Black Forest",
+    "category": "Cakes",
+    "subCategory": "Classic Cakes",
+    "price": 550,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 550 },
+      { "label": "1kg", "price": 1050 },
+      { "label": "2kg", "price": 2000 }
+    ],
+    "description": "Classic German-inspired chocolate sponge soaked in cherry syrup, layered with fresh whipped cream, juicy cherries, and dark chocolate shavings.",
+    "image": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-white-forest",
+    "name": "White Forest",
+    "category": "Cakes",
+    "subCategory": "Classic Cakes",
+    "price": 600,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 600 },
+      { "label": "1kg", "price": 1150 },
+      { "label": "2kg", "price": 2200 }
+    ],
+    "description": "Soft vanilla sponge layered with whipped cream, sweet cherries, and generous curls of premium white chocolate.",
+    "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-red-velvet",
+    "name": "Red Velvet",
+    "category": "Cakes",
+    "subCategory": "Signature Cakes",
+    "price": 750,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 750 },
+      { "label": "1kg", "price": 1400 },
+      { "label": "2kg", "price": 2700 }
+    ],
+    "description": "Crimson cocoa sponge with a delicate buttermilk crumb, finished with smooth, tangy cream cheese frosting.",
+    "image": "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-butterscotch",
+    "name": "Butterscotch",
+    "category": "Cakes",
+    "subCategory": "Classic Cakes",
+    "price": 550,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 550 },
+      { "label": "1kg", "price": 1050 },
+      { "label": "2kg", "price": 2000 }
+    ],
+    "description": "Golden caramel sponge topped with whipped cream, house-made crunchy butterscotch praline, and caramel drizzle.",
+    "image": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-pineapple",
+    "name": "Pineapple",
+    "category": "Cakes",
+    "subCategory": "Fruit Cakes",
+    "price": 500,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 500 },
+      { "label": "1kg", "price": 950 },
+      { "label": "2kg", "price": 1850 }
+    ],
+    "description": "Light, airy vanilla sponge infused with tropical pineapple compote and fresh whipped cream.",
+    "image": "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-strawberry",
+    "name": "Strawberry",
+    "category": "Cakes",
+    "subCategory": "Fruit Cakes",
+    "price": 580,
+    "weight": "500g",
+    "weights": [
+      { "label": "500g", "price": 580 },
+      { "label": "1kg", "price": 1100 },
+      { "label": "2kg", "price": 2100 }
+    ],
+    "description": "Pastel-pink strawberry sponge layered with fresh berry preserve and silky strawberry-infused cream.",
+    "image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-birthday",
+    "name": "Birthday Cakes",
+    "category": "Cakes",
+    "subCategory": "Celebration Cakes",
+    "price": 1250,
+    "weight": "1kg",
+    "weights": [
+      { "label": "1kg", "price": 1250 },
+      { "label": "2kg", "price": 2400 },
+      { "label": "3kg", "price": 3500 }
+    ],
+    "description": "Festive multi-layer celebration cakes customized with sprinkles, chocolate drips, and personalized birthday messages.",
+    "image": "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-wedding",
+    "name": "Wedding Cakes",
+    "category": "Cakes",
+    "subCategory": "Celebration Cakes",
+    "price": 4500,
+    "weight": "3kg",
+    "weights": [
+      { "label": "3kg", "price": 4500 },
+      { "label": "5kg", "price": 7200 },
+      { "label": "8kg", "price": 11000 }
+    ],
+    "description": "Elegant multi-tier wedding centerpieces handcrafted with floral accents, fondant or buttercream finishes, and your choice of gourmet fillings.",
+    "image": "https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "cake-custom",
+    "name": "Custom Cakes",
+    "category": "Cakes",
+    "subCategory": "Celebration Cakes",
+    "price": 1500,
+    "weight": "1kg",
+    "weights": [
+      { "label": "1kg", "price": 1500 },
+      { "label": "2kg", "price": 2900 },
+      { "label": "3kg", "price": 4200 }
+    ],
+    "description": "Bespoke theme cakes for anniversaries, baby showers, and corporate milestones. Share your theme in the checkout instructions!",
+    "image": "https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-laddu",
+    "name": "Laddu",
+    "category": "Sweets",
+    "subCategory": "Traditional Sweets",
+    "price": 280,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 150 },
+      { "label": "500g", "price": 280 },
+      { "label": "1kg", "price": 540 }
+    ],
+    "description": "Golden boondi pearls cooked in pure cow ghee, infused with cardamom, and studded with roasted cashews and raisins.",
+    "image": "https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-mysore-pak",
+    "name": "Mysore Pak",
+    "category": "Sweets",
+    "subCategory": "Ghee Sweets",
+    "price": 340,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 180 },
+      { "label": "500g", "price": 340 },
+      { "label": "1kg", "price": 660 }
+    ],
+    "description": "Melt-in-the-mouth South Indian delicacy crafted with roasted gram flour, sugar, and generous pure ghee.",
+    "image": "https://images.unsplash.com/photo-1605197161470-5d2a7aa0d0c5?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-jangiri",
+    "name": "Jangiri",
+    "category": "Sweets",
+    "subCategory": "Traditional Sweets",
+    "price": 260,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 140 },
+      { "label": "500g", "price": 260 },
+      { "label": "1kg", "price": 500 }
+    ],
+    "description": "Crisp, vibrant urad-dal spirals soaked in warm saffron-cardamom sugar syrup. A Vellore festival favorite.",
+    "image": "https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-gulab-jamun",
+    "name": "Gulab Jamun",
+    "category": "Sweets",
+    "subCategory": "Syrup Sweets",
+    "price": 290,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 155 },
+      { "label": "500g", "price": 290 },
+      { "label": "1kg", "price": 560 }
+    ],
+    "description": "Soft, golden khoya dumplings simmered in rose-water and cardamom syrup until irresistibly tender.",
+    "image": "https://images.unsplash.com/photo-1666190092689-e3968aa0c32c?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-badusha",
+    "name": "Badusha",
+    "category": "Sweets",
+    "subCategory": "Traditional Sweets",
+    "price": 270,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 145 },
+      { "label": "500g", "price": 270 },
+      { "label": "1kg", "price": 520 }
+    ],
+    "description": "Flaky, tender pastry discs glazed in light sugar syrup and garnished with slivered pistachios.",
+    "image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-kaju-katli",
+    "name": "Kaju Katli",
+    "category": "Sweets",
+    "subCategory": "Dry Fruit Sweets",
+    "price": 520,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 270 },
+      { "label": "500g", "price": 520 },
+      { "label": "1kg", "price": 1000 }
+    ],
+    "description": "Silky, diamond-cut cashew fudge made from premium whole cashews and finished with edible silver leaf.",
+    "image": "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80",
+    "featured": true,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-milk-peda",
+    "name": "Milk Peda",
+    "category": "Sweets",
+    "subCategory": "Milk Sweets",
+    "price": 310,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 165 },
+      { "label": "500g", "price": 310 },
+      { "label": "1kg", "price": 600 }
+    ],
+    "description": "Slow-simmered milk solids delicately flavored with saffron strands and green cardamom.",
+    "image": "https://images.unsplash.com/photo-1605197161470-5d2a7aa0d0c5?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  },
+  {
+    "id": "sweet-soan-papdi",
+    "name": "Soan Papdi",
+    "category": "Sweets",
+    "subCategory": "Traditional Sweets",
+    "price": 240,
+    "weight": "500g",
+    "weights": [
+      { "label": "250g", "price": 130 },
+      { "label": "500g", "price": 240 },
+      { "label": "1kg", "price": 460 }
+    ],
+    "description": "Crisp, flaky, spun-sugar cubes infused with cardamom and topped with almonds and pistachios.",
+    "image": "https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=900&q=80",
+    "featured": false,
+    "egglessAvailable": true
+  }
+]
