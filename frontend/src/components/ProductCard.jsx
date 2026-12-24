@@ -1,17 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { SHOP_CONFIG } from '../data/shopConfig';
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   function handleQuickAdd(e) {
     e.preventDefault();
     addToCart(product, product.weight, product.price, 1);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1200);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setAdded(false), 1200);
   }
 
   return (
@@ -24,6 +29,10 @@ export default function ProductCard({ product }) {
           src={product.image}
           alt={product.name}
           loading="lazy"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = SHOP_CONFIG.fallbackImage;
+          }}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF8F0]/90 text-[#4A2C2A] backdrop-blur-sm">

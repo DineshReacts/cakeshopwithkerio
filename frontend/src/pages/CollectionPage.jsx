@@ -11,15 +11,27 @@ export default function CollectionPage({ category, title, subtitle }) {
   const [selectedSub, setSelectedSub] = useState('All');
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     setError('');
     setSelectedSub('All');
+    setSearch('');
     fetchProducts({ category })
-      .then((data) => setProducts(data))
-      .catch(() =>
-        setError('Unable to load products right now. Please try again.')
-      )
-      .finally(() => setLoading(false));
+      .then((data) => {
+        if (!cancelled) setProducts(data);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setProducts([]);
+          setError('Unable to load products right now. Please try again.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [category]);
 
   const subCategories = useMemo(() => {

@@ -6,9 +6,23 @@ export function notFoundHandler(req, res) {
 }
 
 export function errorHandler(err, req, res, _next) {
-  const statusCode = err.statusCode || 500;
+  if (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
+    return res.status(400).json({
+      success: false,
+      message: 'Invalid JSON payload.',
+    });
+  }
+
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({
+      success: false,
+      message: 'Request payload is too large.',
+    });
+  }
+
+  const statusCode = err.statusCode || err.status || 500;
   const message =
-    statusCode === 500 && process.env.NODE_ENV === 'production'
+    statusCode >= 500 && process.env.NODE_ENV === 'production'
       ? 'Internal server error'
       : err.message || 'Internal server error';
 

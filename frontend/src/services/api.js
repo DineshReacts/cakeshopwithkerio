@@ -8,7 +8,7 @@ const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 45000, // Allow time for Render free-tier cold starts
 });
 
 export async function fetchProducts(params = {}) {

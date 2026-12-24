@@ -134,6 +134,7 @@ export default function ContactPage() {
                 name="name"
                 required
                 minLength={2}
+                maxLength={100}
                 value={form.name}
                 onChange={handleChange}
                 className="w-full px-4 py-2.5 rounded-xl border border-[#4A2C2A]/20 text-sm focus:outline-none focus:border-[#4A2C2A]"
@@ -147,6 +148,8 @@ export default function ContactPage() {
               <input
                 type="tel"
                 name="phone"
+                maxLength={20}
+                placeholder="10-digit mobile number"
                 value={form.phone}
                 onChange={handleChange}
                 className="w-full px-4 py-2.5 rounded-xl border border-[#4A2C2A]/20 text-sm focus:outline-none focus:border-[#4A2C2A]"
@@ -162,6 +165,7 @@ export default function ContactPage() {
               type="email"
               name="email"
               required
+              maxLength={254}
               value={form.email}
               onChange={handleChange}
               className="w-full px-4 py-2.5 rounded-xl border border-[#4A2C2A]/20 text-sm focus:outline-none focus:border-[#4A2C2A]"
@@ -176,6 +180,7 @@ export default function ContactPage() {
               name="message"
               required
               minLength={10}
+              maxLength={2000}
               rows={4}
               value={form.message}
               onChange={handleChange}

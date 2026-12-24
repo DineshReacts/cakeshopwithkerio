@@ -14,7 +14,12 @@ const TIME_SLOTS = [
 export default function CheckoutPage() {
   const { items, subtotal, deliveryFee, total, clearCart } = useCart();
 
-  const today = new Date().toISOString().split('T')[0];
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
 
   const [form, setForm] = useState({
     name: '',
@@ -168,6 +173,7 @@ export default function CheckoutPage() {
                 name="name"
                 required
                 minLength={2}
+                maxLength={100}
                 value={form.name}
                 onChange={handleChange}
                 placeholder="e.g., Priya Sundaram"
@@ -183,10 +189,11 @@ export default function CheckoutPage() {
                 type="tel"
                 name="mobile"
                 required
-                pattern="[6-9][0-9]{9}"
+                minLength={10}
+                maxLength={20}
                 value={form.mobile}
                 onChange={handleChange}
-                placeholder="10-digit mobile number"
+                placeholder="10-digit mobile (or +91...)"
                 className="w-full px-4 py-2.5 rounded-xl border border-[#4A2C2A]/20 text-sm focus:outline-none focus:border-[#4A2C2A]"
               />
             </div>
@@ -200,6 +207,7 @@ export default function CheckoutPage() {
               type="email"
               name="email"
               required
+              maxLength={254}
               value={form.email}
               onChange={handleChange}
               placeholder="you@example.com"
@@ -215,6 +223,7 @@ export default function CheckoutPage() {
               name="address"
               required
               minLength={10}
+              maxLength={500}
               rows={3}
               value={form.address}
               onChange={handleChange}
@@ -265,6 +274,7 @@ export default function CheckoutPage() {
             <textarea
               name="instructions"
               rows={2}
+              maxLength={500}
               value={form.instructions}
               onChange={handleChange}
               placeholder="Message on cake, eggless preference, color theme, etc."

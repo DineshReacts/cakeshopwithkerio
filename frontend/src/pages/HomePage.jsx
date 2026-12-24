@@ -7,12 +7,32 @@ import ProductCard from '../components/ProductCard';
 export default function HomePage() {
   const [featured, setFeatured] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  function loadFeatured(isCancelled = () => false) {
+    setLoading(true);
+    setError('');
+    fetchProducts({ featured: 'true' })
+      .then((data) => {
+        if (!isCancelled()) setFeatured(data);
+      })
+      .catch(() => {
+        if (!isCancelled()) {
+          setFeatured([]);
+          setError('Unable to load featured items right now. Please try again.');
+        }
+      })
+      .finally(() => {
+        if (!isCancelled()) setLoading(false);
+      });
+  }
 
   useEffect(() => {
-    fetchProducts({ featured: 'true' })
-      .then((data) => setFeatured(data))
-      .catch(() => setFeatured([]))
-      .finally(() => setLoading(false));
+    let cancelled = false;
+    loadFeatured(() => cancelled);
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -127,6 +147,19 @@ export default function HomePage() {
             View All Products <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+
+        {error && (
+          <div className="bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-2xl text-sm flex flex-wrap items-center justify-between gap-3 mb-6">
+            <span>{error}</span>
+            <button
+              type="button"
+              onClick={() => loadFeatured()}
+              className="px-4 py-1.5 rounded-full bg-red-600 text-white text-xs font-semibold hover:bg-red-700 transition-colors cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        )}
 
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

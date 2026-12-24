@@ -48,11 +48,19 @@ export function createItem(req, res) {
     });
   }
 
+  const parsedPrice = Number(price);
+  if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
+    return res.status(400).json({
+      success: false,
+      message: 'Field "price" must be a non-negative number',
+    });
+  }
+
   const newItem = {
     id: crypto.randomBytes(4).toString('hex'),
     name: name.trim(),
-    category: String(category).trim(),
-    price: Number(price) || 0,
+    category: typeof category === 'string' && category.trim() ? category.trim() : 'General',
+    price: parsedPrice,
     createdAt: new Date().toISOString(),
   };
 
@@ -77,11 +85,37 @@ export function updateItem(req, res) {
   const { name, category, price } = req.body || {};
   const existing = items[idx];
 
+  let nextName = existing.name;
+  if (name !== undefined) {
+    if (typeof name !== 'string' || !name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Field "name" must be a non-empty string',
+      });
+    }
+    nextName = name.trim();
+  }
+
+  let nextPrice = existing.price;
+  if (price !== undefined) {
+    const parsedPrice = Number(price);
+    if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Field "price" must be a non-negative number',
+      });
+    }
+    nextPrice = parsedPrice;
+  }
+
   items[idx] = {
     ...existing,
-    name: name !== undefined ? String(name).trim() : existing.name,
-    category: category !== undefined ? String(category).trim() : existing.category,
-    price: price !== undefined ? Number(price) : existing.price,
+    name: nextName,
+    category:
+      category !== undefined && typeof category === 'string' && category.trim()
+        ? category.trim()
+        : existing.category,
+    price: nextPrice,
     updatedAt: new Date().toISOString(),
   };
 

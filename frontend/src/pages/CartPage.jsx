@@ -54,6 +54,10 @@ export default function CartPage() {
               <img
                 src={item.image}
                 alt={item.name}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = SHOP_CONFIG.fallbackImage;
+                }}
                 className="w-24 h-20 rounded-xl object-cover bg-[#F5E9DC] shrink-0"
               />
               <div className="flex-1 min-w-0">

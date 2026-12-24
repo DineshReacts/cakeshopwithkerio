@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Check, Minus, Plus, ShoppingBag, Leaf } from 'lucide-react';
 import { fetchProductById } from '../services/api';
 import { useCart } from '../context/CartContext';
+import { SHOP_CONFIG } from '../data/shopConfig';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -14,12 +15,18 @@ export default function ProductDetailsPage() {
   const [selectedWeight, setSelectedWeight] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     setError('');
+    setQuantity(1);
     fetchProductById(id)
       .then((data) => {
+        if (cancelled) return;
         setProduct(data);
         if (data.weights && data.weights.length > 0) {
           setSelectedWeight(data.weights[0]);
@@ -27,8 +34,18 @@ export default function ProductDetailsPage() {
           setSelectedWeight({ label: data.weight, price: data.price });
         }
       })
-      .catch(() => setError('Product not found.'))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!cancelled) {
+          setProduct(null);
+          setError('Product not found.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [id]);
 
   if (loading) {
@@ -62,7 +79,8 @@ export default function ProductDetailsPage() {
   function handleAddToCart() {
     addToCart(product, currentWeight, currentPrice, quantity);
     setAdded(true);
-    setTimeout(() => setAdded(false), 1500);
+    clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setAdded(false), 1500);
   }
 
   return (
@@ -80,6 +98,10 @@ export default function ProductDetailsPage() {
           <img
             src={product.image}
             alt={product.name}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = SHOP_CONFIG.fallbackImage;
+            }}
             className="w-full h-full object-cover"
           />
         </div>

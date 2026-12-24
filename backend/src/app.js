@@ -10,6 +10,9 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
+// Trust first proxy hop (required on Render for accurate IP-based rate limiting)
+app.set('trust proxy', 1);
+
 // Security headers (allow cross-origin API consumption by the Vercel frontend)
 app.use(
   helmet({
@@ -42,7 +45,11 @@ app.get('/api/health', (req, res) => {
 app.use('/api', productRoutes);
 app.use('/api', orderRoutes);
 app.use('/api', contactRoutes);
-app.use('/api', sampleRoutes);
+
+// Demo in-memory CRUD routes are disabled in production
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/api', sampleRoutes);
+}
 
 // Error handling
 app.use(notFoundHandler);

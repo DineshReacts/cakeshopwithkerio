@@ -10,6 +10,7 @@ import CheckoutPage from './pages/CheckoutPage';
 import ContactPage from './pages/ContactPage';
 import FaqPage from './pages/FaqPage';
 import PolicyPage from './pages/PolicyPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 const PRIVACY_SECTIONS = [
   {
@@ -128,6 +129,7 @@ export default function App() {
                 />
               }
             />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

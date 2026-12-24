@@ -7,8 +7,15 @@ const DELIVERY_FEE = 50;
 const FREE_DELIVERY_THRESHOLD = 1000;
 
 function generateOrderId() {
-  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const randomPart = crypto.randomBytes(3).toString('hex').toUpperCase();
+  const datePart = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+    .format(new Date())
+    .replace(/-/g, '');
+  const randomPart = crypto.randomBytes(4).toString('hex').toUpperCase();
   return `GS-${datePart}-${randomPart}`;
 }
 
@@ -30,9 +37,9 @@ export async function createOrder(payload) {
     let unitPrice = product.price;
     let selectedWeight = product.weight;
 
-    if (item.weight && Array.isArray(product.weights)) {
+    if (typeof item.weight === 'string' && item.weight.trim() && Array.isArray(product.weights)) {
       const weightOption = product.weights.find(
-        (w) => w.label.toLowerCase() === item.weight.toLowerCase()
+        (w) => w.label.toLowerCase() === item.weight.trim().toLowerCase()
       );
       if (!weightOption) {
         const err = new Error(
