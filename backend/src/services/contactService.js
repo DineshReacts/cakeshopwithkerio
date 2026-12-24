@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { readJsonFile, writeJsonFile } from '../utils/fileStorage.js';
+import { updateJsonFile } from '../utils/fileStorage.js';
 
 const CONTACTS_FILE = 'contacts.json';
 
@@ -13,9 +13,10 @@ export async function saveContactMessage({ name, email, phone, message }) {
     createdAt: new Date().toISOString(),
   };
 
-  const contacts = await readJsonFile(CONTACTS_FILE, []);
-  contacts.push(entry);
-  await writeJsonFile(CONTACTS_FILE, contacts);
+  await updateJsonFile(CONTACTS_FILE, [], (contacts) => {
+    contacts.push(entry);
+    return contacts;
+  });
 
   return entry;
 }

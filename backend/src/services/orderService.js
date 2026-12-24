@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { readJsonFile, writeJsonFile } from '../utils/fileStorage.js';
+import { readJsonFile, updateJsonFile } from '../utils/fileStorage.js';
 import { getProductById } from './productService.js';
 
 const ORDERS_FILE = 'orders.json';
@@ -85,9 +85,10 @@ export async function createOrder(payload) {
     createdAt: new Date().toISOString(),
   };
 
-  const orders = await readJsonFile(ORDERS_FILE, []);
-  orders.push(newOrder);
-  await writeJsonFile(ORDERS_FILE, orders);
+  await updateJsonFile(ORDERS_FILE, [], (orders) => {
+    orders.push(newOrder);
+    return orders;
+  });
 
   return newOrder;
 }

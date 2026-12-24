@@ -1,5 +1,23 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MOBILE_REGEX = /^[6-9]\d{9}$/;
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+function isValidFutureOrTodayDate(dateStr) {
+  if (typeof dateStr !== 'string' || !DATE_REGEX.test(dateStr)) {
+    return false;
+  }
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const parsed = new Date(Date.UTC(y, m - 1, d));
+  if (
+    parsed.getUTCFullYear() !== y ||
+    parsed.getUTCMonth() !== m - 1 ||
+    parsed.getUTCDate() !== d
+  ) {
+    return false;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  return dateStr >= today;
+}
 
 export function validateOrderPayload(req, res, next) {
   const { items, customer } = req.body || {};
@@ -69,10 +87,10 @@ export function validateOrderPayload(req, res, next) {
     });
   }
 
-  if (!deliveryDate || typeof deliveryDate !== 'string') {
+  if (!isValidFutureOrTodayDate(deliveryDate)) {
     return res.status(400).json({
       success: false,
-      message: 'Please select a delivery date.',
+      message: 'Please select a valid delivery date (today or later, YYYY-MM-DD).',
     });
   }
 
