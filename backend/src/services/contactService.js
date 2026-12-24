@@ -1,22 +1,16 @@
 import crypto from 'crypto';
-import { updateJsonFile } from '../utils/fileStorage.js';
-
-const CONTACTS_FILE = 'contacts.json';
+import { Contact } from '../models/Contact.js';
 
 export async function saveContactMessage({ name, email, phone, message }) {
-  const entry = {
+  const created = await Contact.create({
     id: `MSG-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
     name: name.trim(),
     email: email.trim(),
     phone: (phone || '').trim(),
     message: message.trim(),
-    createdAt: new Date().toISOString(),
-  };
-
-  await updateJsonFile(CONTACTS_FILE, [], (contacts) => {
-    contacts.push(entry);
-    return contacts;
   });
 
-  return entry;
+  const obj = created.toObject();
+  delete obj._id;
+  return obj;
 }

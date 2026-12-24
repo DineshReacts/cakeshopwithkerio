@@ -112,7 +112,13 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <div className="pt-4">
+          <div className="pt-4 flex flex-wrap justify-center gap-3">
+            <Link
+              to={`/track-order?id=${encodeURIComponent(confirmedOrder.orderId)}`}
+              className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#F8C8DC]/70 text-[#4A2C2A] text-sm font-semibold hover:bg-[#F8C8DC] transition-colors"
+            >
+              Track This Order
+            </Link>
             <Link
               to="/"
               className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#4A2C2A] text-white text-sm font-semibold hover:bg-[#331C1B] transition-colors"

@@ -44,6 +44,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/track-order" className="hover:text-[#F8C8DC] transition-colors">
+                  Track Order
+                </Link>
+              </li>
+              <li>
                 <Link to="/faq" className="hover:text-[#F8C8DC] transition-colors">
                   FAQ
                 </Link>

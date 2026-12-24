@@ -8,7 +8,7 @@ A full-stack bakery e-commerce web application for **GS CAKES & SWEETS** (Vellor
 
 - **Frontend:** React 19, Vite, Tailwind CSS v4, React Router v7, Axios, Lucide Icons
 - **Backend:** Node.js, Express.js, Helmet, CORS, Express Rate Limit, Dotenv
-- **Storage:** Local JSON files (`products.json`, `orders.json`, `contacts.json`) via an async locked storage interface (`fileStorage.js`)
+- **Storage:** MongoDB with Mongoose (`Product`, `Order`, `Contact` models; seeded from `backend/src/data/products.json`)
 - **Deployment:** Vercel (frontend) & Render (backend)
 
 ---
@@ -94,6 +94,7 @@ fullstack/
 - Product Details (`/product/:id`) — weight & quantity selector
 - Shopping Cart (`/cart`) — `localStorage` persistence
 - Checkout (`/checkout`) — server-verified order submission & order ID confirmation
+- Track Order (`/track-order`) — look up order status and details by Order ID
 - About Us (`/about`)
 - Contact Us (`/contact`) — form + WhatsApp link + Vellore address
 - FAQ (`/faq`)
@@ -170,6 +171,13 @@ npm run build
 PORT=8000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:5173,http://127.0.0.1:5173
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/gs_cakes_sweets?retryWrites=true&w=majority
+```
+
+Seed the 18 sample products into MongoDB once:
+```powershell
+cd backend
+npm run seed
 ```
 
 ### Frontend (`frontend/.env`)
@@ -190,6 +198,7 @@ VITE_API_URL=http://localhost:8000/api
 3. Environment variables:
    - `NODE_ENV` = `production`
    - `FRONTEND_URL` = `https://<your-vercel-app>.vercel.app`
+   - `MONGODB_URI` = `mongodb+srv://<username>:<password>@<cluster>.mongodb.net/gs_cakes_sweets?retryWrites=true&w=majority`
    - *(Render injects `PORT` automatically.)*
 
 ### Frontend on Vercel

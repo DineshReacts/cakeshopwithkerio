@@ -7,6 +7,8 @@ import contactRoutes from './routes/contactRoutes.js';
 import sampleRoutes from './routes/sampleRoutes.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { getDBStatus } from './config/db.js';
+import { requireDB } from './middleware/dbGuard.js';
 
 const app = express();
 
@@ -36,15 +38,16 @@ app.get('/api/health', (req, res) => {
     success: true,
     status: 'ok',
     service: 'GS CAKES & SWEETS API',
+    database: getDBStatus(),
     uptime: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
   });
 });
 
-// API routes
-app.use('/api', productRoutes);
-app.use('/api', orderRoutes);
-app.use('/api', contactRoutes);
+// API routes (require live MongoDB connection)
+app.use('/api', requireDB, productRoutes);
+app.use('/api', requireDB, orderRoutes);
+app.use('/api', requireDB, contactRoutes);
 
 // Demo in-memory CRUD routes are disabled in production
 if (process.env.NODE_ENV !== 'production') {

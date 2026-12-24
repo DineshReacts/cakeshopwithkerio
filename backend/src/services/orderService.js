@@ -1,8 +1,7 @@
 import crypto from 'crypto';
-import { readJsonFile, updateJsonFile } from '../utils/fileStorage.js';
+import { Order } from '../models/Order.js';
 import { getProductById } from './productService.js';
 
-const ORDERS_FILE = 'orders.json';
 const DELIVERY_FEE = 50;
 const FREE_DELIVERY_THRESHOLD = 1000;
 
@@ -33,11 +32,15 @@ export async function createOrder(payload) {
       throw err;
     }
 
-    // Resolve price strictly from server-side product data
+    // Resolve price strictly from server-side MongoDB product data
     let unitPrice = product.price;
     let selectedWeight = product.weight;
 
-    if (typeof item.weight === 'string' && item.weight.trim() && Array.isArray(product.weights)) {
+    if (
+      typeof item.weight === 'string' &&
+      item.weight.trim() &&
+      Array.isArray(product.weights)
+    ) {
       const weightOption = product.weights.find(
         (w) => w.label.toLowerCase() === item.weight.trim().toLowerCase()
       );
@@ -70,7 +73,7 @@ export async function createOrder(payload) {
   const deliveryFee = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
   const total = subtotal + deliveryFee;
 
-  const newOrder = {
+  const created = await Order.create({
     orderId: generateOrderId(),
     status: 'confirmed',
     items: verifiedItems,
@@ -89,18 +92,14 @@ export async function createOrder(payload) {
       deliveryTime: customer.deliveryTime,
       instructions: (customer.instructions || '').trim(),
     },
-    createdAt: new Date().toISOString(),
-  };
-
-  await updateJsonFile(ORDERS_FILE, [], (orders) => {
-    orders.push(newOrder);
-    return orders;
   });
 
-  return newOrder;
+  const obj = created.toObject();
+  delete obj._id;
+  return obj;
 }
 
 export async function getOrderById(orderId) {
-  const orders = await readJsonFile(ORDERS_FILE, []);
-  return orders.find((o) => o.orderId === orderId) || null;
+  if (typeof orderId !== 'string' || !orderId.trim()) return null;
+  return Order.findOne({ orderId: orderId.trim() }).select('-_id').lean();
 }

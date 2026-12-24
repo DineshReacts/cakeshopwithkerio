@@ -1,49 +1,49 @@
-import { readJsonFile } from '../utils/fileStorage.js';
-
-const PRODUCTS_FILE = 'products.json';
+import { Product } from '../models/Product.js';
 
 function toSingleString(value) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export async function getAllProducts({ category, search, featured } = {}) {
-  const products = await readJsonFile(PRODUCTS_FILE, []);
-  const categoryStr = toSingleString(category).toLowerCase();
-  const searchStr = toSingleString(search).toLowerCase();
+  const filter = {};
+  const categoryStr = toSingleString(category);
+  const searchStr = toSingleString(search);
   const isFeaturedOnly = toSingleString(featured) === 'true';
 
-  return products.filter((item) => {
-    if (categoryStr && item.category.toLowerCase() !== categoryStr) {
-      return false;
-    }
-    if (isFeaturedOnly && !item.featured) {
-      return false;
-    }
-    if (searchStr) {
-      const matchName = item.name.toLowerCase().includes(searchStr);
-      const matchDesc = item.description.toLowerCase().includes(searchStr);
-      const matchSub = (item.subCategory || '').toLowerCase().includes(searchStr);
-      if (!matchName && !matchDesc && !matchSub) return false;
-    }
-    return true;
-  });
+  if (categoryStr) {
+    filter.category = new RegExp(`^${escapeRegex(categoryStr)}$`, 'i');
+  }
+
+  if (isFeaturedOnly) {
+    filter.featured = true;
+  }
+
+  if (searchStr) {
+    const safeRegex = new RegExp(escapeRegex(searchStr), 'i');
+    filter.$or = [
+      { name: safeRegex },
+      { description: safeRegex },
+      { subCategory: safeRegex },
+    ];
+  }
+
+  return Product.find(filter).select('-_id').sort({ category: 1, name: 1 }).lean();
 }
 
 export async function getProductById(id) {
   if (typeof id !== 'string' || !id.trim()) return null;
-  const products = await readJsonFile(PRODUCTS_FILE, []);
-  return products.find((item) => item.id === id) || null;
+  return Product.findOne({ id: id.trim() }).select('-_id').lean();
 }
 
 export async function getCategories() {
-  const products = await readJsonFile(PRODUCTS_FILE, []);
-  const map = new Map();
-  for (const product of products) {
-    const key = product.category;
-    if (!map.has(key)) {
-      map.set(key, { name: key, count: 0 });
-    }
-    map.get(key).count += 1;
-  }
-  return Array.from(map.values());
+  const categories = await Product.aggregate([
+    { $group: { _id: '$category', count: { $sum: 1 } } },
+    { $project: { _id: 0, name: '$_id', count: 1 } },
+    { $sort: { name: 1 } },
+  ]);
+  return categories;
 }

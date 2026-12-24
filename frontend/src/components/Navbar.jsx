@@ -7,6 +7,7 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/cakes', label: 'Cakes' },
   { to: '/sweets', label: 'Sweets' },
+  { to: '/track-order', label: 'Track Order' },
   { to: '/about', label: 'About Us' },
   { to: '/contact', label: 'Contact' },
 ];
